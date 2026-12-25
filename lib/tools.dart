@@ -1,4 +1,3 @@
-
 class NXTRTools {
   static Map<String, Function> get tools => {
     'get_time': getTime,

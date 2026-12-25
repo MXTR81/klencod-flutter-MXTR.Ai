@@ -1,20 +1,32 @@
-
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class NXTRApiService {
-  // عنوان خادمك الخاص، سننشئه في الخطوة التالية
-  static const String serverUrl = 'YOUR_BACKEND_URL';
+  final String apiUrl;
+  final String apiKey;
+  final String model;
+
+  NXTRApiService({
+    required this.apiUrl,
+    this.apiKey = '',
+    this.model = '',
+  });
 
   Future<String> sendMessage(
-    List<Map<String, dynamic>> messages,
+    List> messages,
   ) async {
+    final uri = Uri.parse(
+      apiUrl.endsWith('/chat') ? apiUrl : '$apiUrl/chat',
+    );
+
     final response = await http.post(
-      Uri.parse('$serverUrl/chat'),
+      uri,
       headers: {
         'Content-Type': 'application/json',
+        if (apiKey.isNotEmpty) 'Authorization': 'Bearer $apiKey',
       },
       body: jsonEncode({
+        'model': model,
         'messages': messages,
       }),
     );
